@@ -112,6 +112,11 @@ def render_card(issue: dict[str, str]) -> str:
 
 def update_index(index_path: Path, issue: dict[str, str]) -> bool:
     content = index_path.read_text(encoding="utf-8")
+    content = re.sub(
+        r'(?m)^[ \t]*<div class="latest-badge">Latest</div>[ \t]*(?:\r?\n|$)',
+        "",
+        content,
+    )
     content = content.replace('<div class="latest-badge">Latest</div>', "")
     existing_card = re.compile(
         rf'<a class="issue-card" href="{re.escape(issue["href"])}">.*?</a>',
@@ -123,7 +128,8 @@ def update_index(index_path: Path, issue: dict[str, str]) -> bool:
     if issue_list is None:
         raise ValueError(f"{index_path} does not contain the issue-list element")
     content = (
-        issue_list.group(1)
+        content[: issue_list.start()]
+        + issue_list.group(1)
         + "\n"
         + render_card(issue)
         + "\n"

@@ -31,7 +31,8 @@ class UpdateGazetteIndexTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             index_path = Path(directory) / "index.html"
             index_path.write_text(
-                """<div class="issue-list">
+                """<!doctype html><header>Keep page shell</header>
+                <div class="issue-list">
                 <a class="issue-card" href="issue-008.html">
                 <div class="latest-badge">Latest</div>Old issue 8</a>
                 <a class="issue-card" href="issue-007.html">Issue 7</a>
@@ -54,6 +55,7 @@ class UpdateGazetteIndexTests(unittest.TestCase):
 
         self.assertEqual(first_result.count('<div class="latest-badge">Latest</div>'), 1)
         self.assertLess(first_result.index('href="issue-009.html"'), first_result.index('href="issue-007.html"'))
+        self.assertIn("<!doctype html><header>Keep page shell</header>", first_result)
         self.assertIn('href="issue-008.html"', first_result)
 
 
