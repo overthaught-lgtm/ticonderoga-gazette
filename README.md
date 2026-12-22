@@ -15,8 +15,14 @@ sovereign, Drift-zero.
 
 In practice, this means:
 
-- `index.html` at the repo root is **always the current live issue** — this is
-  the file Vercel deploys to `gazette.ticonderoga.online`.
+- `index.html` at the repo root is the **live issue archive landing page** —
+  this is the file Vercel deploys to `gazette.ticonderoga.online`.
+- To publish an issue, add its HTML as a root-level `issue-NNN.html` file and
+  push it to `main`. The `Publish Gazette issue to landing page` workflow reads
+  the highest-numbered issue, adds it to the top of `index.html`, and marks it
+  as latest. Issue files must provide a `.headline` and either `.deck` or
+  `.subhead`; `.byline` and a date after `|` in the page title are used when
+  present.
 - Every time a new issue replaces the live one, the **outgoing issue is
   archived** into `/issues/vN-YYYY-MM/` *before* it is overwritten. Nothing is
   deleted or silently lost.
